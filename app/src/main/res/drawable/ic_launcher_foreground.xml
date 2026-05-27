@@ -6,28 +6,18 @@
     android:viewportHeight="108">
 
     <!-- Ship body -->
-    <path
-        android:fillColor="#00FF64"
-        android:pathData="M54,20 L70,65 L38,65 Z"/>
-    <!-- Wings -->
-    <path
-        android:fillColor="#00CC50"
-        android:pathData="M38,65 L20,80 L42,65 Z"/>
-    <path
-        android:fillColor="#00CC50"
-        android:pathData="M70,65 L88,80 L66,65 Z"/>
+    <path android:fillColor="#00FF64"
+          android:pathData="M54,20 L70,65 L38,65 Z"/>
+    <!-- Left wing -->
+    <path android:fillColor="#00CC50"
+          android:pathData="M38,65 L20,80 L42,65 Z"/>
+    <!-- Right wing -->
+    <path android:fillColor="#00CC50"
+          android:pathData="M70,65 L88,80 L66,65 Z"/>
     <!-- Cannon -->
-    <rect
-        android:fillColor="#00FF64"
-        android:x="51"
-        android:y="10"
-        android:width="6"
-        android:height="12"/>
+    <path android:fillColor="#00FF64"
+          android:pathData="M51,10 L57,10 L57,22 L51,22 Z"/>
     <!-- Bullet -->
-    <rect
-        android:fillColor="#00FFFF"
-        android:x="52"
-        android:y="0"
-        android:width="4"
-        android:height="8"/>
+    <path android:fillColor="#00FFFF"
+          android:pathData="M52,0 L56,0 L56,10 L52,10 Z"/>
 </vector>
