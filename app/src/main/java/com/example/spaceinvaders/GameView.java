@@ -85,6 +85,7 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback, Run
 
     private Random random = new Random();
     private SharedPreferences prefs;
+    private boolean initialized = false;
 
     public GameView(Context context) {
         super(context);
@@ -213,52 +214,60 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback, Run
 
     @Override
     public void surfaceCreated(SurfaceHolder holder) {
-        screenW = getWidth();
-        screenH = getHeight();
-
-        // Scale paints
-        hudPaint.setTextSize(screenH * 0.028f);
-        hudSmallPaint.setTextSize(screenH * 0.022f);
-        btnTextPaint.setTextSize(screenH * 0.04f);
-        titlePaint.setTextSize(screenH * 0.07f);
-        menuTextPaint.setTextSize(screenH * 0.045f);
-        menuSubPaint.setTextSize(screenH * 0.028f);
-
-        // Buttons layout
-        float btnR = screenW * 0.1f;
-        leftBtnR = btnR; leftBtnX = screenW * 0.15f; leftBtnY = screenH * 0.87f;
-        rightBtnR = btnR; rightBtnX = screenW * 0.38f; rightBtnY = screenH * 0.87f;
-        fireBtnR = btnR * 1.1f; fireBtnX = screenW * 0.82f; fireBtnY = screenH * 0.87f;
-
-        highScore = prefs.getInt("high_score", 0);
-        initStars();
-
-        resume();
+        // Thread-ul va porni in surfaceChanged, dupa ce avem dimensiunile corecte
     }
 
     @Override
     public void surfaceChanged(SurfaceHolder holder, int format, int width, int height) {
         screenW = width;
         screenH = height;
+
+        if (!initialized) {
+            initialized = true;
+
+            // Scale paints cu dimensiunile corecte
+            hudPaint.setTextSize(screenH * 0.028f);
+            hudSmallPaint.setTextSize(screenH * 0.022f);
+            btnTextPaint.setTextSize(screenH * 0.04f);
+            titlePaint.setTextSize(screenH * 0.07f);
+            menuTextPaint.setTextSize(screenH * 0.045f);
+            menuSubPaint.setTextSize(screenH * 0.028f);
+
+            // Butoane
+            float btnR = screenW * 0.1f;
+            leftBtnR = btnR; leftBtnX = screenW * 0.15f; leftBtnY = screenH * 0.87f;
+            rightBtnR = btnR; rightBtnX = screenW * 0.38f; rightBtnY = screenH * 0.87f;
+            fireBtnR = btnR * 1.1f; fireBtnX = screenW * 0.82f; fireBtnY = screenH * 0.87f;
+
+            highScore = prefs.getInt("high_score", 0);
+            initStars();
+        }
+
+        // Porneste / reporneste thread-ul
+        if (!running) {
+            running = true;
+            gameThread = new Thread(this);
+            gameThread.start();
+        }
     }
 
     @Override
     public void surfaceDestroyed(SurfaceHolder holder) {
         pause();
+        initialized = false;
     }
 
     public void pause() {
         running = false;
         if (gameThread != null) {
             try { gameThread.join(500); } catch (InterruptedException ignored) {}
+            gameThread = null;
         }
         if (state == State.PLAYING) state = State.PAUSED;
     }
 
     public void resume() {
-        running = true;
-        gameThread = new Thread(this);
-        gameThread.start();
+        // Thread-ul este gestionat in surfaceChanged — nu facem nimic aici
     }
 
     @Override
@@ -475,6 +484,7 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback, Run
 
     private void drawBackground(Canvas canvas) {
         canvas.drawRect(0, 0, screenW, screenH, bgPaint);
+        if (starX == null) return;
         for (int i = 0; i < starCount; i++) {
             int brightness = 150 + (int)(Math.sin(System.currentTimeMillis() * 0.001 + i) * 50);
             starPaint.setColor(Color.rgb(brightness, brightness, brightness));
