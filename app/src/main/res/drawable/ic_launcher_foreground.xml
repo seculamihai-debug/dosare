@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Ship body -->
+    <path android:fillColor="#00FF64"
+          android:pathData="M54,20 L70,65 L38,65 Z"/>
+    <!-- Left wing -->
+    <path android:fillColor="#00CC50"
+          android:pathData="M38,65 L20,80 L42,65 Z"/>
+    <!-- Right wing -->
+    <path android:fillColor="#00CC50"
+          android:pathData="M70,65 L88,80 L66,65 Z"/>
+    <!-- Cannon -->
+    <path android:fillColor="#00FF64"
+          android:pathData="M51,10 L57,10 L57,22 L51,22 Z"/>
+    <!-- Bullet -->
+    <path android:fillColor="#00FFFF"
+          android:pathData="M52,0 L56,0 L56,10 L52,10 Z"/>
+</vector>
